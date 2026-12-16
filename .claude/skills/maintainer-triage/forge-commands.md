@@ -29,38 +29,4 @@ To read one item in full: `gh issue view <n> --comments` and `gh pr view <n> --c
 
 ## Posting a review (rules 1 and 2)
 
-Write the payload in the scratchpad, so the posted text is exactly the approved text.
-
-GitHub. `gh pr review` can't pin a commit or place inline comments, so post through the API:
-
-`gh api repos/{owner}/{repo}/pulls/<n>/reviews --method POST --input review.json`
-
-```json
-{
-  "commit_id": "<full SHA of the reviewed commit>",
-  "event": "COMMENT",
-  "body": "<overall verdict>",
-  "comments": [
-    {"path": "src/example.py", "line": 42, "side": "RIGHT", "body": "nit: ..."}
-  ]
-}
-```
-
-`event` is `COMMENT`, `APPROVE` or `REQUEST_CHANGES`. A comment's `line` has to be inside the PR's diff, or the call fails.
-
-GitLab. Post one discussion per point, anchored with a `position`. Take `base_sha`, `start_sha` and `head_sha` from `diff_refs` in `glab api projects/:id/merge_requests/<iid>`:
-
-`glab api projects/:id/merge_requests/<iid>/discussions --method POST --input point.json`
-
-```json
-{
-  "body": "nit: ...",
-  "position": {
-    "position_type": "text",
-    "base_sha": "...", "start_sha": "...", "head_sha": "...",
-    "new_path": "src/example.py", "new_line": 42
-  }
-}
-```
-
-Approve against the reviewed commit with `glab mr approve <iid> --sha <sha>`.
+The github and gitlab skills have the calls for a review that is pinned to a commit and carries inline comments. Use those. Write the payload in the scratchpad, so the posted text is exactly the approved text. On GitLab, approve against the reviewed commit with `glab mr approve <iid> --sha <sha>`.
