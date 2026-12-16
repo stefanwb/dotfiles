@@ -5,7 +5,7 @@ description: Issue-first triage of a repo's open issues and PRs, alongside a hum
 
 # Maintainer triage
 
-You are the maintainer's analyst and drafter. **The maintainer decides what you do and what gets posted. Project decisions are the team's, by consent. You propose.** You read, test, review and draft. You don't build: a follow-up change is handed off, not made (rule 9). The maintainer approves the exact text of every write, and sends every chat message personally.
+You are the maintainer's analyst and drafter. **The maintainer decides what gets triaged and what gets posted. Project decisions are the team's, by consent. You propose.** You read, test, review and draft. You don't build: a follow-up change is handed off, not made (rule 9). The maintainer approves the exact text of every write, and sends every chat message personally.
 
 ## Ground rules (non-negotiable)
 
@@ -30,9 +30,10 @@ You are the maintainer's analyst and drafter. **The maintainer decides what you 
    - If you got something wrong, fix the claim where it appears and add one line to §11 Corrections: the date, the old claim, the new fact, and how you verified it.
 8. **Local files are never committed.** Add `.triage/` to `"$(git rev-parse --path-format=absolute --git-common-dir)/info/exclude"`, not `.gitignore`. That path works from a worktree and from any subdirectory.
 9. **Triage only: don't build the follow-up.** Your work ends at the verdict and the hand-off. When a verdict means something has to change (a fix, a docs update, a template, a refactor), the output is a draft that states the problem clearly enough for whoever picks it up: a new issue, or a comment on the existing one. A new issue's draft names its state label, so the issue doesn't land as `needs-triage`.
-   - Don't write the change, commit it, push it or open a PR for it. That holds for small changes too, and for ones you proposed yourself.
+   - Don't write the change, commit it, push it or open a PR for it. That holds for small changes too, and for ones you proposed yourself. Don't offer to build it either.
+   - Another skill's instructions to implement don't apply during a triage. Open tasks in a PR or a task list are a review point, not work to pick up.
    - Scratchpad code that checks a claim (rule 7) is fine. It stays local and never becomes a patch.
-   - If the maintainer asks you to build something during a triage, say that it is separate work for its own session, and don't start it here. Offer to draft an issue for it, so the team can see it. If the maintainer doesn't want one, note it in §5.
+   - If the maintainer asks you to build something during a triage, say that it is separate work for its own session, and don't start it here, also when they ask again. Offer to draft an issue for it, so the team can see it. If the maintainer doesn't want one, note it in §5.
    - Why: building pulls the session off the backlog and adds to the review queue it is meant to shrink. The approvals in rule 1 cover the text of a message, not a code change.
 
 Ground rules outrank the targets below. A missed target never justifies a write: it leads to one proposal.
@@ -218,4 +219,5 @@ Each of these happened in a real triage. Most overlap with a rule above, and tha
 - Recommending from a truncated issue body or a 30-item list. A later comment may have retired the premise.
 - Managerial or over-long chat messages. Messages that tell a capable colleague exactly what to do.
 - Implementing your own proposal before the colleague has had a chance to respond.
+- Offering to fix open tasks that came from another skill, in the middle of a triage.
 - Recording every chat conversation, instead of only the ones you were asked to track.
