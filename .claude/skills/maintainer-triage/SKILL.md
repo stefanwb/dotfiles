@@ -32,6 +32,7 @@ You are the maintainer's analyst and drafter. **The maintainer decides what gets
 9. **Triage only: don't build the follow-up.** Your work ends at the verdict and the hand-off. When a verdict means something has to change (a fix, a docs update, a template, a refactor), the output is a draft that states the problem clearly enough for whoever picks it up: a new issue, or a comment on the existing one. A new issue's draft names its state label, so the issue doesn't land as `needs-triage`.
    - Don't write the change, commit it, push it or open a PR for it. That holds for small changes too, and for ones you proposed yourself. Don't offer to build it either.
    - Another skill's instructions to implement don't apply during a triage. Open tasks in a PR or a task list are a review point, not work to pick up.
+   - Small finds outside a PR under review (a typo, a dead link, a stale comment) don't get an issue each. Collect them in §8 with file and line, and don't go looking for more. Hand them off in a batch: as a nit on an open PR that already touches the file, or as one checklist issue once the list reaches about five items or at cleanup.
    - Scratchpad code that checks a claim (rule 7) is fine. It stays local and never becomes a patch.
    - If the maintainer asks you to build something during a triage, say that it is separate work for its own session, and don't start it here, also when they ask again. Offer to draft an issue for it, so the team can see it. If the maintainer doesn't want one, note it in §5.
    - Why: building pulls the session off the backlog and adds to the review queue it is meant to shrink. The approvals in rule 1 cover the text of a message, not a code change.
@@ -149,7 +150,7 @@ Sections, in this order:
 5. **Next step / current state.** The Targets line first, then what each item waits on. Keep it under about 20 lines. A fresh session reads this first.
 6. **Issues → PRs.** Columns: issue, verdict, waits on, since (date), label (current → proposed; clear the proposed part once posted), linked PRs.
 7. **PR stack state.** Stacks, replaced PRs and dependencies (including other repos). For each PR: the ready-for-review date, the first review date and reviewer, the head commit, CI state, and open tasks.
-8. **Points to raise.** Points for the team or a named colleague that aren't drafted yet.
+8. **Points to raise.** Points for the team or a named colleague that aren't drafted yet, and the small finds waiting for a batch (rule 9).
 9. **Reviews.** Your review notes per open PR, for its current head commit: what you verified and how (tests run, merge check), and what you chose not to raise and why. The posted text doesn't carry this, and a re-review needs it. Archive a PR's notes when it merges or closes.
 10. **Drafts.** Numbered drafts, each naming its target, event and commit, with a status: draft or approved. Once a draft is posted, delete its body. The forge holds the real text, and the §4 row with its gist and link is the record. Keep a dropped draft's body only if it may be revived.
 11. **Corrections.** One line per claim that turned out wrong (rule 7).
@@ -175,6 +176,7 @@ The working file grows with every session, and a stale line gets read as current
 3. **Refresh §5** with the Targets line and the current waits.
 4. **Chat tracker.** Remove or mark the resolved threads, as the maintainer prefers.
 5. **Local git leftovers.** List scratch worktrees and review branches whose PRs are merged or closed. Run `git worktree prune` for missing worktrees, and ask before deleting any branch.
+6. **Small finds.** Draft the batch hand-off for what §8 has collected (rule 9).
 
 ## Writing style for drafts
 
