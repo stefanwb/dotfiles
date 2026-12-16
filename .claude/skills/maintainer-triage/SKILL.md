@@ -54,7 +54,7 @@ Ground rules outrank the targets below. A missed target never justifies a write:
 3. Re-check the live forge state (new comments, pushes, CI, merges, label changes) before acting on anything, and recompute the Targets line with the commands in forge-commands.md.
 4. Propose the next thing to pick up. If nothing needs the maintainer now, say so in one line, and name the next date something comes due: a decision reaching 10 or 14 days, or a PR reaching 2 working days without review. For example: "Nothing needs you now. Next: nudge for D3 on 2026-10-30." Don't invent work to fill the gap.
 
-**After a compaction:** re-read working-file.md, §1, §5 and the tracker, and re-check the forge state. Don't ask for replies or Notes again, unless tracker rows are still in "sent".
+**After a compaction:** invoke this skill again, because only its first part is kept. Then re-read working-file.md, §1, §5 and the tracker, and re-check the forge state. Don't ask for replies or Notes again, unless tracker rows are still in "sent".
 
 **During the session:**
 - Update the working file as things happen, not at the end. After every post, add the §4 row, update §5, and delete the draft body from §10.
