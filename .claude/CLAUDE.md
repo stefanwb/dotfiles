@@ -43,5 +43,5 @@
 - **`gh`**: GitHub CLI.
 
 ## Reviews and Delegation
-- Never spawn more than 2 agents (Agent calls, team teammates, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
+- Never spawn more than 2 agents (Agent calls, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
 - A PR/MR review I ask for is already approved: start its one reviewer without asking, and don't count it towards the 2.

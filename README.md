@@ -41,4 +41,4 @@ After removing a module from `.zimrc`, run `zimfw uninstall` to delete it from `
 
 ## Shared config
 
-Agents, the `github`/`gitlab`/`create-team`/`spec` skills, and all three PreToolUse hooks come from the [stefanwb/claude-shared](https://github.com/stefanwb/claude-shared) plugin marketplace (`claude-shared` and `guardrails` plugins), enabled in user settings. See that README for setup. Nothing is copied into this repo.
+Agents, the `github`/`gitlab`/`spec`/`wrapup` skills, and all three PreToolUse hooks come from the [stefanwb/claude-shared](https://github.com/stefanwb/claude-shared) plugin marketplace (`claude-shared` and `guardrails` plugins), enabled in user settings. See that README for setup. Nothing is copied into this repo.
