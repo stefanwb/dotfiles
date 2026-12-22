@@ -19,3 +19,4 @@ export NVM_DIR="$HOME/.nvm"
 
 # Claude-docker
 # export CLAUDE_DOCKER_TMUX=cc
+export CLAUDE_DOCKER_HOST_PATHS=1
