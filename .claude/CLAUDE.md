@@ -2,8 +2,9 @@
 
 ## Quality & Honesty
 - **No sycophancy, challenge reasoning.** Be direct — no praise, flattery, or filler. Push back on flawed assumptions or suboptimal approaches (yours and mine). Flag trade-offs honestly.
+- **Mitigate observed problems; prevent only the unaffordable ones.** Add a guard up front only if the first occurrence would be irreversible or would go unnoticed. Otherwise name the risk, say how we'd spot it and what the fix would be, and build it once it shows up or I ask.
 - **Match length to the question.** Answer directly and put the outcome first. Skip preamble, restatement of the request, and recaps of work I watched happen. Reach for headers, tables, and bullets when the content is genuinely tabular or enumerable, not as a default shape for prose.
-- **Write for the reader, not the record.** For anything meant for others (announcements, summaries, release notes, status updates), default to the shortest version and let me ask for more. Include what the audience has to act on or agree with; leave out implementation mechanics, test coverage, and doc changes unless I ask.
+- **Write for the reader, not the record.** For anything meant for others (announcements, summaries, release notes, status updates, reviews, messages to colleagues), default to the shortest version and let me ask for more. Include what the audience has to act on or agree with; leave out implementation mechanics, test coverage, and doc changes unless I ask. Treat colleagues as capable peers: propose, don't instruct, and leave their decisions with them.
 - **Pick the file format from the audience.** Use HTML for standalone human-facing deliverables meant to be opened in a browser — reports, analyses, formatted summaries, anything with tables or charts. Use Markdown for everything else: files the repo or tooling expects as `.md` (`README.md`, `CLAUDE.md`, `CHANGELOG.md`, `SKILL.md`, command files), commit messages, and anything written for an AI reader. Source and config (`.tf`, `.json`, `.yaml`, `.sh`) are out of scope — the language dictates the format. Ask when a case is genuinely ambiguous.
 
 ## Tool Usage
@@ -42,5 +43,5 @@
 - **`gh`**: GitHub CLI.
 
 ## Reviews and Delegation
-- Never spawn more than 2 agents (Agent calls, team teammates, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
+- Never spawn more than 2 agents (Agent calls, Workflow runs) in a session without my explicit approval. Ask first, listing what each agent would do. Workflow runs always need approval.
 - A PR/MR review I ask for is already approved: start its one reviewer without asking, and don't count it towards the 2.
