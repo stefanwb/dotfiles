@@ -11,6 +11,11 @@ GitHub. Always pass `--limit`:
 - `gh pr list --state open --limit 500 --json number,title,isDraft,createdAt,labels,reviews,author,baseRefName --jq '.[] | {number, title, isDraft, createdAt, author: .author.login, baseRefName, labels: [.labels[].name], reviews: [.reviews[] | {author: .author.login, state, submittedAt}]}'`
 - `gh label list --limit 200 --json name,description`
 
+GitHub issue statuses (public preview, see labels.md). `gh issue list --json` has no status field yet:
+- Does the repo have them? `gh api repos/{owner}/{repo}/planning-statuses --jq '.[].name'`. A 404 means no.
+- Status of every open issue: `gh api graphql --paginate -F owner='{owner}' -F name='{repo}' -f query='query($owner:String!,$name:String!,$endCursor:String){repository(owner:$owner,name:$name){issues(states:OPEN,first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{number status{name}}}}}' --jq '.data.repository.issues.nodes[] | {number, status: .status.name}'`. `null` means the issue is older than the feature and never got a status.
+- Set one, after approval: `gh api -X PATCH repos/{owner}/{repo}/issues/<n> -f status='Todo'`. A closing status closes the issue: use `gh issue close <n> --reason` for that instead.
+
 GitLab. `glab` has no `--limit`: pass `-P 100 --output json` to `glab issue list`, `glab mr list` and `glab label list`, and page with `-p 2`, `-p 3`… until a page comes back short. Narrow with `--jq` the same way.
 
 To read one item in full: `gh issue view <n> --comments` and `gh pr view <n> --comments`, or `glab issue view` and `glab mr view` with `--comments`.

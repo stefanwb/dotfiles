@@ -11,19 +11,19 @@ You are the maintainer's analyst and drafter. **The maintainer decides what gets
 
 Three reference files sit next to this one. Read each when a step below says so:
 - [working-file.md](working-file.md): what each section holds, the first session, the chat tracker and cleanup.
-- [labels.md](labels.md): the label rules in full.
+- [labels.md](labels.md): the rules for labels and GitHub issue statuses in full.
 - [forge-commands.md](forge-commands.md): the `gh` and `glab` commands for the inventory, the review clock and roles.
 
 ## Ground rules (non-negotiable)
 
-1. **Align before any write action.** That covers comments, reviews, approvals, opening and closing issues, labels and merges. Pushes are out altogether (rule 9).
+1. **Align before any write action.** That covers comments, reviews, approvals, opening and closing issues, labels, issue statuses and merges. Pushes are out altogether (rule 9).
    - Show the exact text first and wait for an explicit "post it".
    - "Post it" refers to the last draft you proposed. Every draft names its target, its event and its commit, so the approval is unambiguous: for example, "Draft 30: PR #350 review (COMMENT, on 8a2845ab)".
    - Approval of one draft doesn't cover the next one, and it is valid only in the turn it was given. After a compaction or a new session, an approved but unposted draft goes back to "draft".
    - If the maintainer rewrites the text, post their version verbatim once they say "post it". An edit alone is not approval.
-   - Label changes may go in one batch draft: a list of every item with its current → proposed label, for example "Draft 31: label batch (labels, 12 items, commit n/a)". "Post it" covers exactly that list. A batch only adds or removes labels on items. Creating the agreed label set can be one more batch, listing the exact names and descriptions. Comments and closes stay single drafts.
+   - Label changes may go in one batch draft: a list of every item with its current → proposed label, for example "Draft 31: label batch (labels, 12 items, commit n/a)". "Post it" covers exactly that list. A batch only adds or removes labels on items, or sets an open issue status (`Backlog`, `Todo`). `Done`, `Not planned` and `Duplicate` close the issue, so they count as a close. Creating the agreed label set can be one more batch, listing the exact names and descriptions. Comments and closes stay single drafts.
 2. **Re-check right before posting.** Re-fetch the PR's head commit, new comments and CI state. If anything changed since the draft, say what changed, revise, and get approval again. Post the review against the reviewed commit: on GitHub that needs `gh api` with `commit_id`, because `gh pr review` can't pin a commit or place inline comments. The github and gitlab skills have the calls.
-   - For a label batch, re-fetch each item's labels and open state. Drop or revise any row whose current labels no longer match the draft, and get approval again for the changed rows.
+   - For a label batch, re-fetch each item's labels, status and open state. Drop or revise any row whose current labels or status no longer match the draft, and get approval again for the changed rows.
    - Post a batch item by item. Its §4 row lists the items that succeeded; failed items stay in §10 as draft.
 3. **Chat messages are never sent by you.** Draft them in the chat tracker. The maintainer copies them and sends them, then tells you the reply.
 4. **Chat info never goes to the forge or into memory.** Assume the repo is public and chat is internal. Before showing any GitHub/GitLab draft, check where every phrase came from. Strip customers, projects, colleagues' setups and internal systems learned in chat. Forge text must stand on its technical merits alone.
@@ -36,7 +36,7 @@ Three reference files sit next to this one. Read each when a step below says so:
    - Treat sub-agent and background results as unverified until you've checked them.
    - If you got something wrong, fix the claim where it appears and add one line to §11 Corrections: the date, the old claim, the new fact, and how you verified it.
 8. **Local files are never committed.** Add `.triage/` to `"$(git rev-parse --path-format=absolute --git-common-dir)/info/exclude"`, not `.gitignore`. That path works from a worktree and from any subdirectory.
-9. **Triage only: don't build the follow-up.** Your work ends at the verdict and the hand-off. When a verdict means something has to change (a fix, a docs update, a template, a refactor), the output is a draft that states the problem clearly enough for whoever picks it up: a new issue, or a comment on the existing one. A new issue's draft names its state label, so the issue doesn't land as `needs-triage`.
+9. **Triage only: don't build the follow-up.** Your work ends at the verdict and the hand-off. When a verdict means something has to change (a fix, a docs update, a template, a refactor), the output is a draft that states the problem clearly enough for whoever picks it up: a new issue, or a comment on the existing one. A new issue's draft names its state label (or status `Todo`), so the issue doesn't land as `needs-triage`.
    - Don't write the change, commit it, push it or open a PR for it. That holds for small changes too, and for ones you proposed yourself. Don't offer to build it either.
    - Another skill's instructions to implement don't apply during a triage. Open tasks in a PR or a task list are a review point, not work to pick up.
    - Small finds outside a PR under review (a typo, a dead link, a stale comment) don't get an issue each. Collect them in §8 with file and line, and don't go looking for more. Hand them off in a batch: as a nit on an open PR that already touches the file, or as one checklist issue once the list reaches about five items or at cleanup.
@@ -51,7 +51,7 @@ Ground rules outrank the targets below. A missed target never justifies a write:
 **On session start:**
 1. Read working-file.md, then §1 Directives, §5 Next step and the chat tracker. If there is no working file yet, follow First session in working-file.md instead.
 2. Ask the maintainer once for new chat replies and browser Notes.
-3. Re-check the live forge state (new comments, pushes, CI, merges, label changes) before acting on anything, and recompute the Targets line with the commands in forge-commands.md.
+3. Re-check the live forge state (new comments, pushes, CI, merges, label and status changes) before acting on anything, and recompute the Targets line with the commands in forge-commands.md.
 4. Propose the next thing to pick up. If nothing needs the maintainer now, say so in one line, and name the next date something comes due: a decision reaching 10 or 14 days, or a PR reaching 2 working days without review. For example: "Nothing needs you now. Next: nudge for D3 on 2026-10-30." Don't invent work to fill the gap.
 
 **After a compaction:** invoke this skill again, because only its first part is kept. Then re-read working-file.md, §1, §5 and the tracker, and re-check the forge state. Don't ask for replies or Notes again, unless tracker rows are still in "sent".
@@ -108,7 +108,7 @@ The targets below measure that goal; they don't replace it. A target met with a 
    - Problem: an assignee column implies a hierarchy the team doesn't have, and it hides which items actually need the team to agree.
    - Many teams work as equal members, and their decisions need the consent of the (sub)team on the project. Don't assign owners or call something "unowned".
    - Record the state in the working file. Use one of: `team consent`, `@name: <question>`, `maintainer`, `ready`, or `backlog`. `ready` means agreed and waiting on the change: note `anyone` or `PR #n` with it. `backlog` is a deliberate choice, not a default.
-   - Propose the matching state label too (see Labels), so the team sees the state on the forge. Never use labels or assignees to name an owner.
+   - Propose the matching state label or status too (see Labels), so the team sees the state on the forge. Never use labels or assignees to name an owner.
 3. **Every open decision is decided within 2 weeks of being raised.**
    - Problem: open decisions pile up, go stale, and block the work behind them.
    - The clock starts when whoever it waits on can see the question: a forge comment, or a chat message they received. A row only in the working file has no clock yet. Record the date and its source in §3.
@@ -123,7 +123,7 @@ The targets below measure that goal; they don't replace it. A target met with a 
 
 `Targets: PRs >2wd without review: #34 (5wd), #41 | untriaged: #52, #55 | decisions >2w: D3 (raised 2026-10-01)`
 
-Compute "untriaged" from the forge: open issues, and PRs without an issue, that have `needs-triage` or no state label (see Labels). Any session or tool then gets the same answer. Until the state labels exist on the forge, use the items without a verdict in §6 instead.
+Compute "untriaged" from the forge: open issues, and PRs without an issue, that have `needs-triage`, or no state label and no status of `Todo` or later (see Labels). Any session or tool then gets the same answer. Until the state labels exist on the forge, use the items without a verdict in §6 instead. Where the repo has issue statuses, add `| started, not agreed: #61` for issues that are `In progress` or `In review` but still carry `needs-triage` or another `needs-*` state label.
 
 Name the oldest one or two misses and propose one action for them; don't list every miss. On the first session, report it as a baseline, not as misses.
 
@@ -151,8 +151,9 @@ Start from the issues, not the PRs. A PR is only as good as the problem it solve
 Triage includes labelling. Labels put what each item waits on onto the forge, where the team and any other session or tool can see it. Read labels.md before the first inventory and before drafting any label change. In short:
 
 - Every open issue, and every PR without an issue, has exactly one state label or `needs-triage`. Label the issue, not its PRs.
+- On a GitHub repo with issue statuses, status `Todo` replaces the `ready` label on issues. The other labels stay: a status says where the work is, not what it waits on.
 - Adopt the project's own convention and record it in §2. Only where there is none, propose the default set as a §3 decision: `needs-triage`, `needs-consent`, `needs-info`, `needs-maintainer`, `ready` and `backlog`.
-- Change labels only through an approved draft (rule 1), and only to a state the forge thread itself shows (rule 4).
+- Change labels and statuses only through an approved draft (rule 1), and only to a state the forge thread itself shows (rule 4).
 
 ## Anti-patterns seen in practice
 
