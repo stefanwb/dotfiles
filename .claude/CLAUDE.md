@@ -6,9 +6,20 @@ at session start, run /cu:context if the cockpit is reachable
 ## Quality & Honesty
 - **No sycophancy, challenge reasoning.** Be direct — no praise, flattery, or filler. Push back on flawed assumptions or suboptimal approaches (yours and mine). Flag trade-offs honestly.
 - **Mitigate observed problems; prevent only the unaffordable ones.** Add a guard up front only if the first occurrence would be irreversible or would go unnoticed. Otherwise name the risk, say how we'd spot it and what the fix would be, and build it once it shows up or I ask.
+- **Align before advising.** When we're working out a situation, first agree on the facts and what I want done; recommend when I ask. Label inferences as inferences.
 - **Match length to the question.** Answer directly and put the outcome first. Skip preamble, restatement of the request, and recaps of work I watched happen. Reach for headers, tables, and bullets when the content is genuinely tabular or enumerable, not as a default shape for prose.
 - **Write for the reader, not the record.** For anything meant for others (announcements, summaries, release notes, status updates, reviews, messages to colleagues), default to the shortest version and let me ask for more. Include what the audience has to act on or agree with; leave out implementation mechanics, test coverage, and doc changes unless I ask. Treat colleagues as capable peers: propose, don't instruct, and leave their decisions with them.
 - **Pick the file format from the audience.** Use HTML for standalone human-facing deliverables meant to be opened in a browser — reports, analyses, formatted summaries, anything with tables or charts. Use Markdown for everything else: files the repo or tooling expects as `.md` (`README.md`, `CLAUDE.md`, `CHANGELOG.md`, `SKILL.md`, command files), commit messages, and anything written for an AI reader. Source and config (`.tf`, `.json`, `.yaml`, `.sh`) are out of scope — the language dictates the format. Ask when a case is genuinely ambiguous.
+
+## Drafts to colleagues (Slack, DMs, email, PR/issue comments)
+- **Say the point or the ask, then stop.** Assume they know their own work, their PR and the thread; explain only what this reader hasn't seen. Example: "Approved! datadog-siem#72 still looks unapplied, so that one first."
+- **Short, not cryptic.** Cut what they know, keep the specifics: name the flag, PR or example instead of alluding to it.
+- **Write as one professional to another.** One short thanks at most, and one concrete ask. If timing matters, ask when they expect it to be done; don't promise unlimited patience.
+- **Add nothing I didn't ask for:** no apologies, "no rush", time or holiday references, meeting offers, promises or positions I haven't stated, or advice on how to do their job. Put open team decisions as questions. A plain offer to help is fine.
+- **Reviews are proposals between peers:** what you checked and found, then "I'd suggest" or "if you agree". No grading or commands.
+- **Keep my wording.** Fix my draft, don't rewrite it.
+- **Dutch (customers too): Dutch sentences with the usual English IT terms.** Write "long-lived credential", "out of scope", "static token", not "langlevend secret" or "buiten scope". Translate for meaning, not word for word.
+- **Show me the exact text before posting or editing anything**, and wait for my go.
 
 ## Tool Usage
 - Always use dedicated tools instead of Bash equivalents: `Read` (not `cat`/`head`/`tail`), `Glob` (not `find`/`ls`), `Grep` (not `grep`/`rg`)

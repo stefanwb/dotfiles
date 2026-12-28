@@ -34,4 +34,4 @@ To read one item in full: `gh issue view <n> --comments` and `gh pr view <n> --c
 
 ## Posting a review (rules 1 and 2)
 
-The github and gitlab skills have the calls for a review that is pinned to a commit and carries inline comments. Use those. Write the payload in the scratchpad, so the posted text is exactly the approved text. On GitLab, approve against the reviewed commit with `glab mr approve <iid> --sha <sha>`.
+The github and gitlab skills have the calls for posting a review as one post, on GitHub pinned to a commit. Use those. Write the payload in the scratchpad, so the posted text is exactly the approved text. On GitLab, approve against the reviewed commit with `glab mr approve <iid> --sha <sha>`.
