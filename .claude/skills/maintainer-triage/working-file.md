@@ -19,7 +19,7 @@ Sections, in this order:
 3. **Open decisions.** One row per question still to decide: the date raised and its source, what it waits on, and your recommendation.
 4. **Posted so far.** Every write action: date, where, link, one-line gist.
 5. **Next step / current state.** The Targets line first, then what each item waits on. Keep it under about 20 lines. A fresh session reads this first.
-6. **Issues → PRs.** Columns: issue, verdict, waits on, since (date), label (current → proposed; clear the proposed part once posted), linked PRs.
+6. **Issues → PRs.** Columns: issue, verdict, waits on, since (date), label or status (current → proposed; clear the proposed part once posted), linked PRs.
 7. **PR stack state.** Stacks, replaced PRs and dependencies (including other repos). For each PR: the ready-for-review date, the first review date and reviewer, the head commit, CI state, and open tasks.
 8. **Points to raise.** Points for the team or a named colleague that aren't drafted yet, and the small finds waiting for a batch (rule 9).
 9. **Reviews.** Your review notes per open PR, for its current head commit: what you verified and how (tests run, merge check), and what you chose not to raise and why. The posted text doesn't carry this, and a re-review needs it. Archive a PR's notes when it merges or closes.
@@ -43,7 +43,7 @@ The working file grows with every session, and a stale line gets read as current
    - superseded review notes;
    - decided or dropped §3 rows;
    - old dated updates from §5.
-2. **Re-verify what stays.** Check every remaining §3, §6 and §7 row against live forge state, labels included. Fix stale claims in place, with a §11 line where a claim was wrong.
+2. **Re-verify what stays.** Check every remaining §3, §6 and §7 row against live forge state, labels and statuses included. Fix stale claims in place, with a §11 line where a claim was wrong.
 3. **Refresh §5** with the Targets line and the current waits.
 4. **Chat tracker.** Remove or mark the resolved threads, as the maintainer prefers.
 5. **Local git leftovers.** List scratch worktrees and review branches whose PRs are merged or closed. Run `git worktree prune` for missing worktrees, and ask before deleting any branch.
