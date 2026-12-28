@@ -18,7 +18,7 @@ at session start, run /cu:context if the cockpit is reachable
 - **Add nothing I didn't ask for:** no apologies, "no rush", time or holiday references, meeting offers, promises or positions I haven't stated, or advice on how to do their job. Put open team decisions as questions. A plain offer to help is fine.
 - **Reviews are proposals between peers:** what you checked and found, then "I'd suggest" or "if you agree". No grading or commands.
 - **Keep my wording.** Fix my draft, don't rewrite it.
-- **Dutch (customers too): Dutch sentences with the usual English IT terms.** Write "long-lived credential" or "static token", not "langlevend secret" or "vast token". Mixes people really use, like "buiten scope", are fine. Translate for meaning, not word for word.
+- **Dutch (customers too): use the words Dutch IT colleagues say to each other.** That is often the English term in a Dutch sentence. Never coin a Dutch translation for a term; if you're not sure the Dutch word is in use, keep the English one. Translate for meaning, not word for word.
 - **Show me the exact text before posting or editing anything**, and wait for my go.
 
 ## Tool Usage
