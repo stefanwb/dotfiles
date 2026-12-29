@@ -22,8 +22,7 @@ at session start, run /cu:context if the cockpit is reachable
 - **Show me the exact text before posting or editing anything**, and wait for my go.
 
 ## Tool Usage
-- Always use dedicated tools instead of Bash equivalents: `Read` (not `cat`/`head`/`tail`), `Glob` (not `find`/`ls`), `Grep` (not `grep`/`rg`)
-- These dedicated tools are allowed without prompting; Bash commands are not
+- Prefer the dedicated file tools the session offers (`Read`, `Edit`, `Write`, and `Glob`/`Grep` where present) over Bash equivalents: they run without a permission prompt.
 - **Never read, search, or access credential/token files** (e.g. config files containing tokens, `.env` files with secrets) without explicit user approval
 - Use `jq` for JSON parsing, not python one-liners
 
