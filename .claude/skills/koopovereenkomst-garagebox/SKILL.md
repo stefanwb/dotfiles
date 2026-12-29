@@ -20,7 +20,7 @@ The final document MUST be written in **Dutch**. Skill scaffolding (your convers
 
 - A garagebox is een **registergoed**; eigendomsoverdracht vereist een notariële akte gevolgd door inschrijving in de openbare registers (art. 3:89 BW). De koopovereenkomst is dus de obligatoire overeenkomst, niet de levering zelf.
 - **Geen wettelijke bedenktijd** voor een solitaire garagebox. Art. 7:2 BW (3 dagen bedenktijd, schriftelijkheidsvereiste) geldt alleen voor de koop van een **woning** door een consument. Een garagebox is geen woning, tenzij hij gelijktijdig met een woning als aanhorigheid wordt verkregen — dat valt buiten deze skill.
-- **Overdrachtsbelasting** *(tarieven geverifieerd op 2026-09-10 — hercontroleer bij elk Belastingplan)*: standaardtarief **10,4%** voor een garagebox als niet-woning (Wet op belastingen van rechtsverkeer). Het verlaagde 2%-tarief geldt alleen als de garagebox als aanhorigheid bij een woning op dezelfde dag wordt verkregen. Het per 1 januari 2026 ingevoerde 8%-middentarief geldt voor woningen die geen hoofdverblijf worden — niet voor garageboxen. **Bevestig dit bij de notaris** als de transactie afwijkt.
+- **Overdrachtsbelasting** *(tarieven gecontroleerd op 2026-12-29 — hercontroleer bij elk Belastingplan)*: standaardtarief **10,4%** voor een garagebox als niet-woning (Wet op belastingen van rechtsverkeer). Het verlaagde 2%-tarief geldt alleen als de garagebox als aanhorigheid bij een woning op dezelfde dag wordt verkregen. Het middentarief (8% in 2026, 7% vanaf 1 januari 2027) geldt voor woningen die geen hoofdverblijf worden — niet voor garageboxen. **Bevestig dit bij de notaris** als de transactie afwijkt.
 - **Appartementsrecht** (Boek 5 titel 9 BW): koper wordt van rechtswege lid van de VvE; splitsingsakte en splitsingsreglement zijn dwingend, vaak met **toestemmingsclausules** of beperkingen op overdracht aan niet-VvE-leden — altijd in de splitsingsakte controleren.
 - **Wwft**: notaris voert verplicht cliëntenonderzoek (identificatie, herkomst middelen) uit; daar hoef je in het contract zelf niet over te schrijven, maar verzamel wel de gegevens voor de handoff.
 
@@ -42,7 +42,7 @@ The final document MUST be written in **Dutch**. Skill scaffolding (your convers
    - Is een **notaris** al gekozen? Zo ja, welke? Zo nee, wie kiest (gebruikelijk: koper).
    Skip questions already answered via `$ARGUMENTS`.
 
-2. **Gather data through a single structured interview**. Use the checklist in the next section. Present the *entire* checklist in one message as a fillable form (Dutch labels, English helper hints in parentheses), with sensible defaults pre-filled and clearly marked as `[DEFAULT]`. Ask the user to fill in / correct / confirm in one pass — do not ping-pong question-by-question. Anything left blank by the user gets a clearly-marked `[ NOG IN TE VULLEN ]` placeholder in the draft.
+2. **Gather data through a single structured interview**. Use the checklist in the next section. Present the form variant that applies (compact by default, see below) in one message as a fillable form (Dutch labels, English helper hints in parentheses), with sensible defaults pre-filled and clearly marked as `[DEFAULT]`. Ask the user to fill in / correct / confirm in one pass — do not ping-pong question-by-question. Anything left blank by the user gets a clearly-marked `[ NOG IN TE VULLEN ]` placeholder in the draft.
 
 3. **Decide on optional clauses** based on answers:
    - Appartementsrecht → include VvE-artikelen (splitsingsakte/reglement, maandbijdrage, reservefonds, MJOP)

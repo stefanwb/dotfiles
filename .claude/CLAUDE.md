@@ -19,7 +19,7 @@ at session start, run /cu:context if the cockpit is reachable
 - **Reviews are proposals between peers:** what you checked and found, then "I'd suggest" or "if you agree". No grading or commands.
 - **Keep my wording.** Fix my draft, don't rewrite it.
 - **Dutch (customers too): use the words Dutch IT colleagues say to each other.** That is often the English term in a Dutch sentence. Never coin a Dutch translation for a term; if you're not sure the Dutch word is in use, keep the English one. Translate for meaning, not word for word.
-- **Show me the exact text before posting or editing anything**, and wait for my go.
+- **Show me the exact text before posting or editing anything a colleague will read** (messages, comments, reviews), and wait for my go. Exception: titles and descriptions of my own PRs/MRs; keep those current yourself.
 
 ## Tool Usage
 - Prefer the dedicated file tools the session offers (`Read`, `Edit`, `Write`, and `Glob`/`Grep` where present) over Bash equivalents: they run without a permission prompt.

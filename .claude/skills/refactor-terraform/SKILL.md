@@ -42,12 +42,6 @@ Before starting, verify:
 - Use `${var.project_name}-${var.environment}` prefix instead of hardcoded names
 - Variable names should be consistent across modules (e.g., `container_port` not `port`)
 
-### DRY Patterns
-- Repeated blocks across resources → extract to `locals` or use `for_each`
-- Identical module calls with minor differences → use `for_each` with a map of configs
-- Duplicated IAM policies → consolidate into shared policy documents
-- Repeated tags → use `default_tags` in provider or merge with `local.common_tags`
-
 ### Module Design
 - Modules should have a single responsibility
 - Use typed variable definitions with `validation` blocks where inputs have constraints
@@ -99,13 +93,11 @@ Before modifying these, verify changes won't cause recreation:
 
 ## Safety Rules
 
-- **Verify state health** before starting — `terraform plan` should run cleanly
 - **Back up state** before complex refactors: `terraform state pull > backup-$(date +%s).tfstate`
 - **Never delete resources** without confirming they are unused
 - **Never modify `lifecycle` blocks** without understanding the implications
 - **Never change `override_special`** on password resources — safe value is `"!$&*()-_=+"` (excludes URI-breaking chars `#%?@[]{}<>`)
 - **Always preserve existing behavior** — refactoring must not change infrastructure state
-- **Validate after each change group** — run fmt, tflint, validate, and plan between increments
 - **Flag resource recreation prominently** — if `terraform plan` shows "must be replaced", stop and review
 - When extracting to modules, check for `depends_on` chains that would be broken
 
